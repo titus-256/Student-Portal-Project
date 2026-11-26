@@ -328,17 +328,35 @@ function forgotPassword($pdo, $email) {
     require_once __DIR__ . '/../phpmailer/src/SMTP.php';
     require_once __DIR__ . '/../phpmailer/src/Exception.php';
 
+    $smtpUsername = getenv('STUDENT_PORTFOLIO_SMTP_USERNAME');
+    $smtpPassword = getenv('STUDENT_PORTFOLIO_SMTP_PASSWORD');
+    $fromAddress = getenv('STUDENT_PORTFOLIO_SMTP_FROM_ADDRESS');
+    $smtpPortSetting = getenv('STUDENT_PORTFOLIO_SMTP_PORT');
+    $smtpPort = $smtpPortSetting === false || $smtpPortSetting === ''
+        ? 587
+        : filter_var($smtpPortSetting, FILTER_VALIDATE_INT);
+
+    if (
+        $smtpUsername === false || $smtpUsername === '' ||
+        $smtpPassword === false || $smtpPassword === '' ||
+        $fromAddress === false || filter_var($fromAddress, FILTER_VALIDATE_EMAIL) === false ||
+        $smtpPort === false || $smtpPort < 1 || $smtpPort > 65535
+    ) {
+        error_log('[MAIL ERROR] SMTP configuration is missing or invalid.');
+        return ['error' => 'Email could not be sent. Please try again later.', 'status' => 500];
+    }
+
     $mail = new PHPMailer\PHPMailer\PHPMailer(true);
     try {
         $mail->isSMTP();
-        $mail->Host       = 'smtp.gmail.com';
+        $mail->Host       = getenv('STUDENT_PORTFOLIO_SMTP_HOST') ?: 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'titusvibes086@gmail.com';
-        $mail->Password   = 'moxbobbymermbsbn';
+        $mail->Username   = $smtpUsername;
+        $mail->Password   = $smtpPassword;
         $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = 587;
+        $mail->Port       = $smtpPort;
 
-        $mail->setFrom('noreply@studentportfolio.com', 'Student Portfolio');
+        $mail->setFrom($fromAddress, getenv('STUDENT_PORTFOLIO_SMTP_FROM_NAME') ?: 'Student Portfolio');
         $mail->addAddress($user['email'], $user['name']);
 
         $mail->isHTML(true);
