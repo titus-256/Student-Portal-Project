@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Student Portfolio App",
+    "slug": "student-portfolio-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "studentportfolio",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourcompany.studentportfolio"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.yourcompany.studentportfolio"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "apiUrl": "http://YOUR_IP_ADDRESS/StudentPortfolioApp/api"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Student Portfolio to access your photos to upload a profile picture.",
+          "cameraPermission": "Allow Student Portfolio to take photos for your profile."
+        }
+      ],
+      "expo-sharing"
+    ]
+  }
+}

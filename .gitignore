@@ -1,0 +1,40 @@
+# Node dependencies
+**/node_modules/
+
+# Expo generated files
+**/.expo/
+**/dist/
+**/web-build/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Debug files
+**/npm-debug.log*
+**/yarn-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# PHP local configuration and secrets
+student-portfolio-api/config/database.php
+
+# User-uploaded files
+student-portfolio-api/uploads/
+
+# Editor and AI configuration
+**/.vscode/
+**/.claude/
+
+# Local workspace files
+**/*.code-workspace
+
+**/.claude/
+**/.vscode/
+**/*.code-workspace
+
+# Local database exports
+student_portfolio_db*.sql
