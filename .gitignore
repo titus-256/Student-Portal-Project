@@ -38,3 +38,4 @@ student-portfolio-api/uploads/
 
 # Local database exports
 student_portfolio_db*.sql
+!student_portfolio_db.sql
